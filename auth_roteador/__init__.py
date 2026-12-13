@@ -29,13 +29,6 @@ def criar_token(id_usuarios,duracao_token=timedelta(minutes=ACCESS_TOKEN_EXPIRE_
   codificacao_jwt=jwt.encode(dic_info,SECRET_KEY,algorithm=ALGORITHM)
   return codificacao_jwt
 
-def tornar_admin(email,session):
-    usuario=session.query(Usuario).filter(Usuario.email=='admin').first()
-    if not usuario:
-        raise HTTPException(status_code=400,detail='email nao encontrado')
-    usuario.admin=True
-    session.commit()
-    session.refresh(usuario)
 
 
 @auth_router.get('/')
