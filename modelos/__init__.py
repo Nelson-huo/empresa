@@ -2,9 +2,9 @@ from sqlalchemy import create_engine,Column,String,Integer,Float,Boolean,Foreign
 from sqlalchemy.orm import declarative_base
 from pathlib import Path
 
-db=create_engine('sqlite:///empresa/empresa.db')
-print(Path(db.url.database).resolve())
+BASE_DIR = Path(__file__).resolve().parent.parent
 
+db = create_engine(f"sqlite:///{BASE_DIR / 'empresa.db'}")
 Base=declarative_base()
 
 class Funcionario(Base):
