@@ -10,7 +10,6 @@ env
 .env.*
 
 # bases de dados
-*.db
 *.sqlite
 *.sqlite3
 
