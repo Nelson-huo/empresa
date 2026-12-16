@@ -1,6 +1,6 @@
 from sqlalchemy.orm import sessionmaker,Session
 from fastapi import Depends,HTTPException
-from empresa.modelos import db,Usuario
+from modelos import db,Usuario
 from jose import jwt,JWTError
 from empresa.security import SECRET_KEY,ALGORITHM,oauth2_schima
 
