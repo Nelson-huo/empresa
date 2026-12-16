@@ -2,11 +2,11 @@
 
 import jwt
 from fastapi import APIRouter,Depends,HTTPException
-from dependecias import pegar_sessao,verificar_token
-from modelos import Usuario
-from security import bcrypt_context
+from empresa.dependecias import pegar_sessao,verificar_token
+from empresa.modelos import Usuario
+from empresa.security import bcrypt_context
 from sqlalchemy.orm import Session
-from schemas import UsuarioSchema,loginSchima
+from empresa.schemas import UsuarioSchema,loginSchima
 from jose import JWTError
 from datetime import datetime,timedelta,timezone
 from empresa.security import ALGORITHM,SECRET_KEY,ACCESS_TOKEN_EXPIRE_MINUTES

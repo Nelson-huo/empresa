@@ -1,8 +1,8 @@
 from fastapi import APIRouter,Depends,HTTPException
-from schemas import FuncionariosSchema,departamentosSchema,ClientesSchema,ProdutosSchema,VendasSchema
-from dependecias import pegar_sessao,verificar_token
+from empresa.schemas import FuncionariosSchema,departamentosSchema,ClientesSchema,ProdutosSchema,VendasSchema
+from empresa.dependecias import pegar_sessao,verificar_token
 from sqlalchemy.orm import Session
-from modelos import Funcionario,Usuario,Departamento,Cliente,Produtos,Venda
+from empresa.modelos import Funcionario,Usuario,Departamento,Cliente,Produtos,Venda
 
 order_router=APIRouter(prefix='/auth',tags=['auth'],dependencies=[Depends(verificar_token)])
 
